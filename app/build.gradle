@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.binhamed.store'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.binhamed.store"
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+    }
+
+    // توقيع ثابت مدمج: كل بناء يُوقَّع بنفس المفتاح فتُثبَّت التحديثات فوق القديمة (يمكن تجاوز كلمة السر بـ Secret باسم KEYSTORE_PASSWORD)
+    signingConfigs {
+        fixed {
+            def pw = System.getenv("KEYSTORE_PASSWORD") ?: "mv622QJFQTYSdAoE0pSyYjAy"
+            if (pw) {
+                storeFile file("$rootDir/keystore/binhamed-store.jks")
+                storePassword pw
+                keyAlias "appkey"
+                keyPassword pw
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.fixed
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixed
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
